@@ -4,7 +4,7 @@
 
 [🇮🇹 Italiano](#-italiano) | [🇬🇧 English](#-english)
 
-**🔗 Live Demo:** _[inserisci qui l'URL Vercel/Netlify]_
+**🔗 Live Demo:** https://media-library-three.vercel.app/
 
 ---
 
