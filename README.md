@@ -58,8 +58,8 @@ A Single Page Application built with React and Tailwind CSS that displays a resp
 - **Remote loading with fallback**: `getMediaItems()` reads a JSON hosted in the [`SCantore95/card-ui-showcase`](https://github.com/SCantore95/card-ui-showcase) repository via  `raw.githubusercontent.com`; on error (offline, missing file, malformed JSON, unexpected shape)  `App`  catches it and shows local data with a "Dati locali" badge. The remote file can be updated without redeploying the app.
 - **Remote data mapping**: the remote JSON uses different field names than the app (`genres`, `extract`, `thumbnail`, `href`) and is normalized in `getMediaItems()` into the `{ id, title, category, year, description, image }` shape expected by `MediaCard`.
 - **Empty state**: dedicated message when search + filter return no results.
--**Responsive grid**: 1 column on mobile, 2 on tablet, 4 on desktop.
--**Keyboard accessibility**: cards reachable with `tabIndex`, activated with Enter/Space, `role="button"`, visible focus ring; filter buttons with `aria-pressed`; input with `aria-label`.
+- **Responsive grid**: 1 column on mobile, 2 on tablet, 4 on desktop.
+- **Keyboard accessibility**: cards reachable with `tabIndex`, activated with Enter/Space, `role="button"`, visible focus ring; filter buttons with `aria-pressed`; input with `aria-label`.
 ---
 ### 🧠 Hook usati e dove
 | Hook | Dove | Cosa fa |
