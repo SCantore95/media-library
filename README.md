@@ -47,7 +47,7 @@ Una Single Page Application sviluppata con **React** e **Tailwind CSS** che most
 - **Griglia responsive**: 1 colonna su mobile, 2 su tablet, 4 su desktop.
 - **Accessibilità da tastiera**: card raggiungibili con `tabIndex`, attivabili con Invio/Spazio, `role="button"`, focus ring visibile; filtri con `aria-pressed`; input con `aria-label`.
 ---
-🇬🇧 English
+### 🇬🇧 English
 A Single Page Application built with React and Tailwind CSS that displays a responsive grid of content, with live search, category filter, and a detail modal.
 
 ✨ Features
