@@ -4,7 +4,7 @@
 
 [🇮🇹 Italiano](#-italiano) | [🇬🇧 English](#-english)
 
-**🔗 Live Demo:** _[inserisci qui l'URL Vercel/Netlify]_
+**🔗 Live Demo:** https://media-library-three.vercel.app/
 
 ---
 
@@ -46,7 +46,21 @@ Una Single Page Application sviluppata con **React** e **Tailwind CSS** che most
 - **Stato vuoto**: messaggio dedicato quando ricerca + filtro non producono risultati.
 - **Griglia responsive**: 1 colonna su mobile, 2 su tablet, 4 su desktop.
 - **Accessibilità da tastiera**: card raggiungibili con `tabIndex`, attivabili con Invio/Spazio, `role="button"`, focus ring visibile; filtri con `aria-pressed`; input con `aria-label`.
+---
+### 🇬🇧 English
+A Single Page Application built with React and Tailwind CSS that displays a responsive grid of content, with live search, category filter, and a detail modal.
 
+✨ Features
+- **Controlled live search**: input controlled by `App`, case-insensitive title filter, autofocus on mount via `useRef` + `useEffect`.
+- **Category filter derived from data**: categories are computed with `new Set` from `items`, so no filter can ever point to a missing category. `'Tutti'` sentinel for "no filter".
+- **Derived state, not stored**: `visibleItems` combines search and filter on every render. No duplicated state, no `useState` for the filtered list.
+- **Detail modal**: closes with button, Esc key, and click-outside(`modalRef.contains`), focus on the close button on open, listener cleanup on unmount.
+- **Remote loading with fallback**: `getMediaItems()` reads a JSON hosted in the [`SCantore95/card-ui-showcase`](https://github.com/SCantore95/card-ui-showcase) repository via  `raw.githubusercontent.com`; on error (offline, missing file, malformed JSON, unexpected shape)  `App`  catches it and shows local data with a "Dati locali" badge. The remote file can be updated without redeploying the app.
+- **Remote data mapping**: the remote JSON uses different field names than the app (`genres`, `extract`, `thumbnail`, `href`) and is normalized in `getMediaItems()` into the `{ id, title, category, year, description, image }` shape expected by `MediaCard`.
+- **Empty state**: dedicated message when search + filter return no results.
+- **Responsive grid**: 1 column on mobile, 2 on tablet, 4 on desktop.
+- **Keyboard accessibility**: cards reachable with `tabIndex`, activated with Enter/Space, `role="button"`, visible focus ring; filter buttons with `aria-pressed`; input with `aria-label`.
+---
 ### 🧠 Hook usati e dove
 | Hook | Dove | Cosa fa |
 |---|---|---|
