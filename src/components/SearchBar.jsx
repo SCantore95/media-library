@@ -6,13 +6,9 @@ export function SearchBar({ value, onChange, inputRef }) {
           <path stroke="currentColor" strokeLinecap="round" strokeWidth="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
         </svg>
       </span>
-      <input
-        ref={inputRef}
-        type="search"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder="Cerca nella libreria..."
-        aria-label="Cerca nella libreria"
+      {/*it: input di ricerca con icona a sinistra / en: search input with icon on the left */}
+      <input ref={inputRef} type="search" value={value} onChange={(e) => onChange(e.target.value)}
+        placeholder="Cerca nella libreria..." aria-label="Cerca nella libreria"
         className="block w-full rounded-lg border border-gray-300 bg-white p-3 ps-9 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
       />
     </div>

@@ -48,6 +48,7 @@ export function MediaModal({ media, onClose }) {
           ✕
         </button>
 
+        {/* Contenitore immagine intera adattabile a mobile e desktop */}
         <div className="flex w-full shrink-0 items-center justify-center bg-black">
           {media.videoUrl ? (
             <video
@@ -67,11 +68,15 @@ export function MediaModal({ media, onClose }) {
 
         <div className="p-5 sm:p-6">
           <div className="mb-2 flex items-center gap-3">
+            {/* it: mostra la categoria e l'anno dell'item multimediale se presenti
+                en: show the category and year of the multimedia item if present */}
             {media.category && (
               <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
                 {media.category}
               </span>
             )}
+            {/* it: mostra l'anno dell'item multimediale se presente
+                en: show the year of the multimedia item if present */}
             {media.year ? (
               <span className="text-xs text-gray-500">{media.year}</span>
             ) : null}
@@ -82,6 +87,8 @@ export function MediaModal({ media, onClose }) {
           </h2>
 
           <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+            {/*it: mostra la descrizione dell'item multimediale se presente, altrimenti un messaggio di default
+              en: show the description of the multimedia item if present, otherwise a default message*/}
             {media.description || 'Nessuna descrizione disponibile.'}
           </p>
         </div>

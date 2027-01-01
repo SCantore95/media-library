@@ -1,4 +1,4 @@
-
+import { Media } from './../model/Media'
 export const contentItems = [
   {
     id: 'item-001',
@@ -35,8 +35,7 @@ export const contentItems = [
     description:
       'Il classico distopico di George Orwell su una società sorvegliata, dominata da un Grande Fratello onnisciente.',
     image: 'https://picsum.photos/seed/1984-orwell/600/400',
-  },
-  {
+  },{
     id: 'item-005',
     title: 'Il Padrino',
     category: 'Film',
@@ -45,7 +44,7 @@ export const contentItems = [
       'La saga della famiglia Corleone: potere, tradizione e violenza nel cuore del crimine organizzato americano.',
     image: 'https://picsum.photos/seed/godfather/600/400',
   },
-  {
+{
     id: 'item-006',
     title: 'Stranger Things',
     category: 'Serie',
@@ -73,27 +72,52 @@ export const contentItems = [
     image: 'https://picsum.photos/seed/lotr/600/400',
   },
 ];
-
-
+/**it: Recupera gli item multimediale dal array definito localmente
+ * en: Retrieves multimedia items from the locally defined array
+ * @param {number} limit -maximum number of items to retrieve
+ * @returns {Media[]} - Array of Media objects
+ * 
+ */
+export function getContentItems(limit = 50) {
+  {/* en: slice the array to the specified limit and map it to an array of Media objects
+      it: taglia l'array al limite specificato e lo mappa in un array di oggetti Media */}
+  return contentItems.slice(0, limit).map(
+    (item, index) =>
+      new Media({
+        title: `${index < 9 ? '0' : ''}${index + 1}-${item.title}`,
+        category: item.category || 'N/D',
+        year: item.year || 'N/D',
+        description: item.description || '',
+        image: item.image || '',
+      })
+  );
+}
+/** it: Recupera gli item multimediale dal file json ospitato su ghithub
+ * en: Retrieves multimedia items from the JSON file hosted on GitHub
+ * @param {number} limit -maximum number of items to retrieve
+ * @returns {Media[]} - Array of Media objects
+ */
 export async function getMediaItems(limit = 50) {
- 
- const result = await fetch(
+//en:fetch the JSON file from GitHub and parse it into an array of Media objects
+//it: recupera il file JSON da GitHub e lo trasforma in un array di oggetti Media
+  const result = await fetch(
     'https://raw.githubusercontent.com/SCantore95/card-ui-showcase/refs/heads/main/public/movies-2020s.json'
   ).then((r) => {
     if (!r.ok) throw new Error('Errore HTTP');
     return r.json();
   });
-
-  const apiMovies = result.slice(23, 23 + limit).map((movie, index) => ({
-    id: movie.href || `${movie.title}-${index}`,
-    title: movie.title,
-    category: movie.genres?.[0] || 'Film',
-    year: movie.year || 'N/D',
-    description: movie.extract,
-    image: movie.thumbnail,
-  }));
+//en: slice the array to the specified limit and map it to an array of Media objects
+//it: taglia l'array al limite specificato e lo mappa in un array di oggetti Media
+  const apiMovies = result.slice(23, 23 + limit).map(
+    (movie, index) =>
+      new Media({
+        title: `${index < 9 ? '0' : ''}${index + 1}-${movie.title}`,
+        category: movie.genres?.[0] || 'Film',
+        year: movie.year || 'N/D',
+        description: movie.extract || '',
+        image: movie.thumbnail || '',
+      })
+  );
 
   return apiMovies;
 }
-
-

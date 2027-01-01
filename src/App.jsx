@@ -3,15 +3,24 @@ import { MediaCard } from './components/MediaCard';
 import { SearchBar } from './components/SearchBar';
 import { FilterBar } from './components/FilterBar';
 import { MediaModal } from './components/MediaModal';
-import { contentItems, getMediaItems } from './data/contentItems';
+import { contentItems,getContentItems, getMediaItems } from './data/contentItems';
 
 function App() {
-  const [items, setItems] = useState(contentItems);
+  //it: stato dell'applicazione per gestire gli item multimediali visualizzati
+  //en: application state to manage the displayed multimedia items
+  const [items, setItems] = useState(getContentItems());
+  //it: indica se i dati visualizzati sono locali o recuperati dalla API
+  //en: indicates whether the displayed data is local or retrieved from the API
   const [isLocal, setIsLocal] = useState(false);
-
+  //it: indica l'item multimediale selezionato per la visualizzazione nella modale
+  //en: indicates the selected multimedia item for display in the modal
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [query, setQuery] = useState('');
+  //it: riferimento all'input di ricerca per impostare il focus iniziale
+  //en: reference to the search input to set the initial focus
   const searchInputRef = useRef(null);
+  //it: filtro attivo per la categoria degli item multimediali
+  //en: active filter for the category of multimedia items
   const [filter, setFilter] = useState('Tutti');
 
   useEffect(() => {
@@ -30,7 +39,7 @@ function App() {
       } catch (error) {
         console.warn('API non disponibile, uso i dati locali:', error);
         if (!cancelled) {
-          setItems(contentItems);
+          setItems(getContentItems());
           setIsLocal(true);
         }
       }
@@ -39,8 +48,11 @@ function App() {
     return () => { cancelled = true; };
   }, []);
 
+  //it: genera un array di categorie uniche dagli item multimediali
+  //en: generates an array of unique categories from the multimedia items
   const categories = ['Tutti', ...new Set(items.map((i) => i.category))];
-
+  //it: filtra gli item multimediali in base alla query di ricerca e al filtro di categoria
+ //en: filters the multimedia items based on the search query and category filter
   const visibleItems = items.filter((item) => {
     const matchCategory = filter === 'Tutti' || item.category === filter;
     const matchQuery = item.title.toLowerCase().includes(query.toLowerCase());
@@ -67,7 +79,11 @@ function App() {
         </div>
 
         <div className="mb-8 flex flex-col items-center gap-4">
+          {/*it: mostra la barra di ricerca per filtrare gli item multimediali
+            en: show the search bar to filter multimedia items*/}
           <SearchBar value={query} onChange={setQuery} inputRef={searchInputRef} />
+          {/*it: mostra la barra dei filtri solo se i dati visualizzati sono locali
+             en: show the filter bar only if the displayed data is local*/}
           {isLocal && (
             <FilterBar activeFilter={filter} onFilterChange={setFilter} categories={categories} />
           )}
@@ -78,26 +94,29 @@ function App() {
         ) : visibleItems.length === 1 ? (
           <div className="flex justify-center">
             <div className="w-full max-w-xs sm:max-w-sm">
-              <MediaCard
-                {...visibleItems[0]}
-                onClick={() => setSelectedMedia(visibleItems[0])}
-              />
+              {/*it: mostra la card dell'item multimediale se c'è un solo risultato
+                //en: show the multimedia item card if there is only one result */}
+              <MediaCard media={visibleItems[0]} 
+              onClick={() => setSelectedMedia(visibleItems[0])}/>
             </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleItems.map((item) => (
+             {/*it: mostra le card degli item multimediali filtrati
+              en: show the cards of the filtered multimedia items*/}
+             {visibleItems.map((item) => (
               <MediaCard
                 key={item.id}
-                {...item}
+                media={item}
                 onClick={() => setSelectedMedia(item)}
               />
             ))}
           </div>
         )}
       </div>
-
-      {selectedMedia && (
+      {/*it: mostra la modale con i dettagli dell'item multimediale selezionato
+        en: show the modal with the details of the selected multimedia item*/}
+      {selectedMedia && ( 
         <MediaModal
           media={selectedMedia}
           onClose={() => setSelectedMedia(null)}
